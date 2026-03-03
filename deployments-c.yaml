@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: demo-model-c
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: demo-model-c
+  template:
+    metadata:
+      labels:
+        app: demo-model-c
+    spec:
+      serviceAccountName: my-service-account
+      containers:
+        - name: demo-model-c
+          image: 533267095496.dkr.ecr.ap-south-1.amazonaws.com/demo-docker-catest:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8000
+

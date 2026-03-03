@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: demo-model-d
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: demo-model-d
+  template:
+    metadata:
+      labels:
+        app: demo-model-d
+    spec:
+      serviceAccountName: my-service-account
+      containers:
+        - name: demo-model-d
+          image: demo-docker-d:latest # replace with your demo ECR image if needed
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8000
+
